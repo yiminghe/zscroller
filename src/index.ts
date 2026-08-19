@@ -517,7 +517,7 @@ class ZScroller {
         this._bindEvent(
           true,
           container,
-          'touchmove',
+          TOUCH_MOVE_EVENT,
           e => {
             if (this._insideUserEvent) {
               const touches = e.touches ? e.touches : [e];

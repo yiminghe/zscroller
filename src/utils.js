@@ -25,7 +25,11 @@ function prefixed(obj, property) {
 
 const SUPPORT_POINTER_EVENTS = prefixed(win, 'PointerEvent') !== undefined;
 
-export const isTouch = 'ontouchstart' in win;
+const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(
+  typeof navigator !== 'undefined' ? navigator.userAgent : ''
+);
+
+export const isTouch = isMobile && 'ontouchstart' in win;
 
 export const TOUCH_START_EVENT = SUPPORT_POINTER_EVENTS
   ? 'pointerdown'
